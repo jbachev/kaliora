@@ -6,12 +6,16 @@
   <title>Kaliora Management & Consulting</title>
     <!-- GDPR Consent Mode v2 -->
   <script>
+    // Analytics remains disabled until a valid positive choice is made.
+    window['ga-disable-G-668M14W4QG'] = true;
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('consent', 'default', {
-      'analytics_storage': 'denied',
-      'ad_storage': 'denied',
-      'wait_for_update': 500
+   gtag('consent', 'default', {
+    'analytics_storage': 'denied',
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'wait_for_update': 500
     });
   </script>
   <script>
@@ -23,9 +27,11 @@
       s.async = true;
       document.head.appendChild(s);
       s.onload = function() {
+        if (window['ga-disable-G-668M14W4QG']) return;
         gtag('js', new Date());
-        gtag('config', 'G-668M14W4QG', { anonymize_ip: true });
+        gtag('config', 'G-668M14W4QG', { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });
       };
+      s.onerror = function() { window.gaLoaded = false; s.remove(); };
     }
   </script>
     <!-- SEO Meta Tags -->
@@ -310,9 +316,11 @@
       position:fixed; bottom:24px; left:50%;
       transform:translateX(-50%) translateY(130%);
       z-index:9999; width:calc(100% - 48px); max-width:940px;
+      max-height:calc(100dvh - 48px); overflow-y:auto;
+      visibility:hidden; pointer-events:none;
       transition:transform 0.5s cubic-bezier(0.16,1,0.3,1);
     }
-    #cookie-banner.visible { transform:translateX(-50%) translateY(0); }
+    #cookie-banner.visible { transform:translateX(-50%) translateY(0); visibility:visible; pointer-events:auto; }
     .cookie-inner {
       background:rgba(31,31,31,0.97); backdrop-filter:blur(16px);
       border:1px solid rgba(201,169,110,0.28);
@@ -321,25 +329,23 @@
       box-shadow:0 24px 64px rgba(0,0,0,0.65);
     }
     .cookie-title { font-family:var(--ff-d); font-size:1.1rem; color:var(--cream); margin-bottom:0.3rem; }
-    .cookie-text p { font-size:0.8rem; color:var(--muted); max-width:560px; line-height:1.65; margin:0; }
+    .cookie-text p { font-size:0.84rem; color:var(--cream); max-width:560px; line-height:1.65; margin:0; }
     .cookie-text a { color:var(--gold); cursor:pointer; text-decoration:underline; }
-    .cookie-actions { display:flex; gap:0.6rem; flex-shrink:0; }
+    .cookie-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0.6rem; flex:0 0 320px; }
     .cookie-btn { font-family:var(--ff-b); font-size:0.68rem; letter-spacing:0.12em;
       text-transform:uppercase; padding:0.55rem 1.4rem; cursor:pointer;
       border:1px solid var(--border); transition:all 0.3s; }
-    .cookie-btn.primary { background:var(--gold); color:var(--ink); border-color:var(--gold); }
-    .cookie-btn.primary:hover { opacity:0.85; }
-    .cookie-btn.secondary { background:transparent; color:var(--muted); }
-    .cookie-btn.secondary:hover { border-color:var(--gold); color:var(--gold); }
+    .cookie-btn.primary, .cookie-btn.secondary { background:var(--gold); color:var(--ink); border-color:var(--gold); min-height:44px; padding:.7rem .75rem; font-weight:500; line-height:1.4; }
+    .cookie-btn.primary:hover, .cookie-btn.secondary:hover { background:var(--cream); border-color:var(--cream); }
     @media(max-width:700px){
-      .cookie-inner { flex-direction:column; align-items:flex-start; }
-      .cookie-actions { width:100%; justify-content:space-between; }
-      #cookie-banner { bottom:0; width:100%; left:0; transform:translateY(130%); border-radius:0; }
+      .cookie-inner { flex-direction:column; align-items:flex-start; padding:1.1rem 1.2rem; gap:.9rem; }
+      .cookie-actions { width:100%; flex:auto; }
+      #cookie-banner { bottom:0; width:100%; left:0; transform:translateY(130%); border-radius:0; max-height:90dvh; }
       #cookie-banner.visible { transform:translateY(0); }
     }
 
     /* MODAL (Privacy / T&C) */
-    .modal-overlay { display:none; position:fixed; inset:0; z-index:8000;
+    .modal-overlay { display:none; position:fixed; inset:0; z-index:10001;
       background:rgba(42,42,42,0.95); backdrop-filter:blur(4px);
       overflow-y:auto; padding:4rem 2rem; }
     .modal-overlay.open { display:block; }
@@ -432,7 +438,12 @@
     .form-success p { color:var(--muted); font-size:0.9rem; }
 
     /* FOOTER */
-    footer { background:var(--ink-2); border-top:1px solid var(--border); padding:2.4rem 4rem; display:flex; justify-content:space-between; align-items:center; }
+    footer { background:var(--ink-2); border-top:1px solid var(--border); padding:2.4rem 4rem 1.4rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1.2rem; }
+    .footer-legal { flex:0 0 100%; width:100%; display:flex; justify-content:center; flex-wrap:wrap; gap:.5rem 1.7rem; border-top:1px solid var(--border); padding-top:1rem; }
+    .legal-link { border:0; background:none; padding:0; font:inherit; font-size:.78rem; color:var(--gold); cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
+    .legal-link:hover { color:var(--cream); }
+    .legal-link:focus-visible, .cookie-btn:focus-visible, .modal-close:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+    .form-privacy { font-size:.78rem; color:var(--muted); line-height:1.6; margin:.8rem 0 0; text-align:center; }
     .fl img { height:38px; width:auto; filter:brightness(0.9); }
     .fc { font-size:0.76rem; color:var(--muted); }
     .flinks { display:flex; gap:1.8rem; flex-wrap:wrap; justify-content:center; }
@@ -1456,6 +1467,7 @@
             </select>
           </div>
           <div class="fg"><label data-en="Message" data-bg="Съобщение">Message</label><textarea id="f-msg" data-placeholder-en="Tell us about your challenge or opportunity…" data-placeholder-bg="Разкажете ни повече" placeholder="Tell us about your challenge or opportunity…"></textarea></div>
+          <p class="form-privacy"><span data-en="We use the details you submit to respond to your enquiry. See our" data-bg="Използваме предоставените от Вас данни, за да отговорим на запитването Ви. Вижте нашата">Използваме предоставените от Вас данни, за да отговорим на запитването Ви. Вижте нашата</span> <button type="button" class="legal-link" onclick="openModal('privacy')" data-en="Privacy Policy" data-bg="Политика за поверителност">Политика за поверителност</button>.</p>
           <div id="form-error" style="color:#e07070;font-size:0.82rem;margin-bottom:0.8rem;display:none;"></div>
           <div class="fsub">
             <button class="btn" type="button" onclick="submitForm()">
@@ -1528,8 +1540,12 @@
     <a href="#faq"       data-en="FAQ"        data-bg="FAQ">FAQ</a>
     <a href="#contact"   data-en="Contact"    data-bg="Контакт">Contact</a>
   </div>
+  <div class="footer-legal">
+    <button type="button" class="legal-link" onclick="openModal('privacy')" data-en="Privacy Policy" data-bg="Политика за поверителност">Политика за поверителност</button>
+    <button type="button" class="legal-link" onclick="openModal('terms')" data-en="Terms &amp; Conditions" data-bg="Общи условия">Общи условия</button>
+    <button type="button" class="legal-link" onclick="openCookieSettings()" data-en="Cookie Settings" data-bg="Настройки на бисквитките">Настройки на бисквитките</button>
+  </div>
 </footer>
-
 <script>
   // 1. Настройки при скролване
   const obs = new IntersectionObserver((entries) => {
@@ -1549,17 +1565,6 @@
     currentLang = lang;
     document.documentElement.lang = lang === 'bg' ? 'bg' : 'en';
     window._kalioraLang = lang;
-    // Update cookie banner language
-    const _cookieTitle = document.getElementById('cookie-title');
-    const _cookieText  = document.getElementById('cookie-text-p');
-    const _cookieAccept = document.getElementById('accept-cookies');
-    const _cookieDecline = document.getElementById('reject-cookies');
-    if (_cookieTitle) _cookieTitle.textContent = lang === 'bg' ? 'Поверителност и Бисквитки' : 'Privacy & Cookies';
-    if (_cookieText) _cookieText.innerHTML = lang === 'bg'
-      ? 'Използваме бисквитки за правилното функциониране на сайта и анализ на трафика. Аналитичните бисквитки се активират само с вашето съгласие. <a onclick="openModal(\'privacy\')" style="color:var(--gold);text-decoration:underline;cursor:pointer;">Политика за поверителност</a> · <a onclick="openModal(\'terms\')" style="color:var(--gold);text-decoration:underline;cursor:pointer;">Общи условия</a>'
-      : 'We use cookies to ensure proper functionality and to analyse traffic. Analytics cookies are only activated with your consent. <a onclick="openModal(\'privacy\')" style="color:var(--gold);text-decoration:underline;cursor:pointer;">Privacy Policy</a> · <a onclick="openModal(\'terms\')" style="color:var(--gold);text-decoration:underline;cursor:pointer;">Terms &amp; Conditions</a>';
-    if (_cookieAccept) _cookieAccept.textContent = lang === 'bg' ? 'Приеми' : 'Accept';
-    if (_cookieDecline) _cookieDecline.textContent = lang === 'bg' ? 'Откажи' : 'Decline';
     updateMobLang(lang);
     document.querySelectorAll('.lang-btn').forEach(btn => {
       btn.classList.toggle('active', (lang==='bg' && btn.textContent.includes('Б')) || (lang==='en' && btn.textContent==='EN'));
@@ -1664,67 +1669,143 @@
   }
 
   // ── GDPR COOKIE CONSENT ──
-  function initCookieBanner() {
-    const _banner    = document.getElementById('cookie-banner');
-    const _acceptBtn = document.getElementById('accept-cookies');
-    const _rejectBtn = document.getElementById('reject-cookies');
+  const CONSENT_KEY = 'kaliora_consent_v2';
+  const CONSENT_DURATION = 180 * 24 * 60 * 60 * 1000;
+  const GA_DISABLE = 'ga-disable-G-668M14W4QG';
+  const DENIED_CONSENT = {analytics_storage:'denied', ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'};
+  let settingsCaller = null;
 
-    if (!_banner) return;
-
-    // Clear legacy consent key to ensure clean state
-    const _consent = localStorage.getItem('cookie_consent');
-
-    // Remove legacy key if present
-    if (localStorage.getItem('kaliora_cookies')) {
+  function getConsent() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(CONSENT_KEY));
+      if (saved && ['accepted','rejected'].includes(saved.choice) && Number.isFinite(saved.timestamp) && Date.now() >= saved.timestamp && Date.now() - saved.timestamp < CONSENT_DURATION) return saved.choice;
+      localStorage.removeItem(CONSENT_KEY);
+      // Do not rely on consent collected under the old implementation.
+      localStorage.removeItem('cookie_consent');
       localStorage.removeItem('kaliora_cookies');
-    }
-    if (!_consent) {
-      setTimeout(() => _banner.classList.add('visible'), 900);
-    } else if (_consent === 'accepted') {
-      enableAnalytics();
-    }
-
-    if (_acceptBtn) _acceptBtn.addEventListener('click', () => {
-      localStorage.setItem('cookie_consent', 'accepted');
-      _banner.classList.remove('visible');
-      enableAnalytics();
-    });
-
-    if (_rejectBtn) _rejectBtn.addEventListener('click', () => {
-      // Do NOT save to localStorage — banner will appear again on next visit
-      _banner.classList.remove('visible');
-      gtag('consent', 'update', { 'analytics_storage': 'denied', 'ad_storage': 'denied' });
-    });
+    } catch (e) {}
+    return null;
   }
-
+  function saveConsent(choice) {
+    try {
+      localStorage.setItem(CONSENT_KEY, JSON.stringify({choice, timestamp:Date.now()}));
+      localStorage.removeItem('cookie_consent');
+      localStorage.removeItem('kaliora_cookies');
+      return true;
+    } catch (e) { return false; }
+  }
+  function removeAnalyticsCookies() {
+    try {
+      document.cookie.split(';').forEach(function(cookie) {
+        const name = cookie.split('=')[0].trim();
+        if (name === '_ga' || name.startsWith('_ga_')) {
+          const expiry = '=; Max-Age=0; path=/';
+          document.cookie = name + expiry;
+          document.cookie = name + expiry + '; domain=' + location.hostname;
+          if (location.hostname === 'kalioraltd.com' || location.hostname.endsWith('.kalioraltd.com')) document.cookie = name + expiry + '; domain=kalioraltd.com';
+        }
+      });
+    } catch (e) {}
+  }
   function enableAnalytics() {
-    gtag('consent', 'update', { 'analytics_storage': 'granted' });
+    window[GA_DISABLE] = false;
+    gtag('consent','update', {...DENIED_CONSENT,analytics_storage:'granted'});
     loadGA();
   }
-
-  // Run after DOM is ready
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initCookieBanner);
-  } else {
-    initCookieBanner();
+  function disableAnalytics() {
+    window[GA_DISABLE] = true;
+    gtag('consent','update', {...DENIED_CONSENT});
+    removeAnalyticsCookies();
+  }
+  function showCookieBanner() {
+    const banner = document.getElementById('cookie-banner');
+    banner.classList.add('visible');
+    banner.removeAttribute('inert');
+    banner.setAttribute('aria-hidden','false');
+  }
+  function hideCookieBanner() {
+    const banner = document.getElementById('cookie-banner');
+    if (banner.contains(document.activeElement)) document.activeElement.blur();
+    banner.classList.remove('visible');
+    banner.setAttribute('inert','');
+    banner.setAttribute('aria-hidden','true');
+    if (settingsCaller && settingsCaller.isConnected) settingsCaller.focus({preventScroll:true});
+    settingsCaller = null;
+  }
+  function openCookieSettings() {
+    settingsCaller = document.activeElement;
+    showCookieBanner();
+    document.getElementById('cookie-title').focus({preventScroll:true});
+  }
+  function initCookieBanner() {
+    const banner = document.getElementById('cookie-banner');
+    if (!banner) return;
+    const consent = getConsent();
+    if (consent === 'accepted') enableAnalytics();
+    else {
+      disableAnalytics();
+      if (!consent) showCookieBanner();
+    }
+    document.getElementById('accept-cookies').addEventListener('click', () => {
+      saveConsent('accepted');
+      enableAnalytics();
+      hideCookieBanner();
+    });
+    document.getElementById('reject-cookies').addEventListener('click', () => {
+      const wasLoaded = window.gaLoaded;
+      const saved = saveConsent('rejected');
+      disableAnalytics();
+      hideCookieBanner();
+      // Reload after withdrawing an existing consent, so the GA library itself is no longer loaded.
+      if (wasLoaded && saved) location.reload();
+    });
   }
 
   // ── MODALS ──
+  let modalCaller = null;
   function openModal(type) {
-    document.getElementById('modal-' + type).classList.add('open');
+    const modal = document.getElementById('modal-' + type);
+    if (!modal) return;
+    modalCaller = document.activeElement;
+    const title = currentLang === 'bg' ? (type === 'privacy' ? 'Политика за поверителност' : 'Общи условия') : (type === 'privacy' ? 'Privacy Policy' : 'Terms & Conditions');
+    modal.setAttribute('aria-label',title);
+    modal.classList.add('open');
     document.body.style.overflow = 'hidden';
+    modal.scrollTop = 0;
+    const closeButton = modal.querySelector('.modal-close');
+    closeButton.setAttribute('aria-label', currentLang === 'bg' ? 'Затвори' : 'Close');
+    closeButton.focus({preventScroll:true});
   }
   function closeModal(type) {
-    document.getElementById('modal-' + type).classList.remove('open');
+    const modal = document.getElementById('modal-' + type);
+    if (!modal) return;
+    modal.classList.remove('open');
     document.body.style.overflow = '';
+    if (modalCaller && modalCaller.isConnected) modalCaller.focus({preventScroll:true});
+    modalCaller = null;
   }
-  // Close modal on overlay click
-  document.querySelectorAll('.modal-overlay').forEach(el => {
-    el.addEventListener('click', function(e) {
-      if (e.target === this) closeModal(this.id.replace('modal-',''));
+  function initPrivacyModals() {
+    document.querySelectorAll('.modal-overlay').forEach(el => {
+      el.addEventListener('click', function(e) {
+        if (e.target === this) closeModal(this.id.replace('modal-',''));
+      });
     });
-  });
-
+    document.addEventListener('keydown', function(e) {
+      const modal = document.querySelector('.modal-overlay.open');
+      if (!modal) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeModal(modal.id.replace('modal-','')); }
+      if (e.key === 'Tab') {
+        const nodes = [...modal.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),[tabindex="0"]')].filter(el=>el.getClientRects().length);
+        if (!nodes.length) return;
+        const first=nodes[0],last=nodes[nodes.length-1];
+        if (e.shiftKey && (document.activeElement===first || !modal.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && (document.activeElement===last || !modal.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+      }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {initCookieBanner();initPrivacyModals();});
+  } else {initCookieBanner();initPrivacyModals();}
 
   // FAQ toggle
   function toggleFaq(questionEl) {
@@ -1797,24 +1878,24 @@ document.querySelectorAll('.tc-desc').forEach(p => {
 </script>
 
 <!-- COOKIE BANNER -->
-<div id="cookie-banner">
+<div id="cookie-banner" role="region" aria-labelledby="cookie-title" aria-hidden="true" inert>
   <div class="cookie-inner">
     <div class="cookie-text">
-      <div class="cookie-title" id="cookie-title">Privacy &amp; Cookies</div>
+      <div class="cookie-title" id="cookie-title" tabindex="-1" data-en="Privacy &amp; Cookies" data-bg="Поверителност и бисквитки">Поверителност и бисквитки</div>
       <p id="cookie-text-p">
-        We use cookies to ensure proper functionality and to analyse traffic. Analytics cookies are only activated with your consent.
-        <a onclick="openModal('privacy')">Privacy Policy</a> · <a onclick="openModal('terms')">Terms &amp; Conditions</a>
+        <span data-en="We use strictly necessary technologies to operate this website and, with your consent, analytics cookies to measure website traffic. You can change or withdraw your choice at any time using Cookie Settings." data-bg="Използваме технически необходими технологии за функционирането на сайта и, с Ваше съгласие, аналитични бисквитки за измерване на посещаемостта. Можете да промените или оттеглите избора си по всяко време от Настройки на бисквитките.">Използваме технически необходими технологии за функционирането на сайта и, с Ваше съгласие, аналитични бисквитки за измерване на посещаемостта. Можете да промените или оттеглите избора си по всяко време от Настройки на бисквитките.</span>
+        <button type="button" class="legal-link" onclick="openModal('privacy')" data-en="Privacy &amp; Cookie Policy" data-bg="Политика за поверителност и бисквитки">Политика за поверителност и бисквитки</button>
       </p>
     </div>
     <div class="cookie-actions">
-      <button id="accept-cookies" class="cookie-btn primary">Accept</button>
-      <button id="reject-cookies" class="cookie-btn secondary">Decline</button>
+      <button type="button" id="accept-cookies" class="cookie-btn primary" data-en="Accept analytics" data-bg="Приеми аналитичните">Приеми аналитичните</button>
+      <button type="button" id="reject-cookies" class="cookie-btn secondary" data-en="Necessary only" data-bg="Само необходимите">Само необходимите</button>
     </div>
   </div>
 </div>
 
-<!-- PRIVACY<!-- PRIVACY POLICY MODAL -->
-<div class="modal-overlay" id="modal-privacy">
+<!-- PRIVACY POLICY MODAL -->
+<div class="modal-overlay" id="modal-privacy" role="dialog" aria-modal="true">
   <div class="modal-box">
     <button class="modal-close" onclick="closeModal('privacy')">&#x2715;</button>
 
@@ -1822,7 +1903,7 @@ document.querySelectorAll('.tc-desc').forEach(p => {
     <div class="modal-lang modal-lang-en">
       <p class="modal-tag">Legal Document</p>
       <h2 class="modal-title">Privacy Policy</h2>
-      <p class="modal-date">Version 1.0 &mdash; Effective date: May 2025</p>
+      <p class="modal-date">Version 1.1 &mdash; Updated: 18 December 2026</p>
       <div class="modal-body">
         <h3>1. Identity and Contact Details of the Data Controller</h3>
         <p><strong>Company:</strong> КАЛИОРА МЕНИДЖМЪНТ &amp; КОНСУЛТИНГ ЕООД<br/>
@@ -1859,15 +1940,24 @@ document.querySelectorAll('.tc-desc').forEach(p => {
           <li><strong>Cloudflare</strong> (Cloudflare Inc., San Francisco, USA) &mdash; CDN and security. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank">Privacy Policy</a></li>
           <li><strong>Zoho Mail</strong> (Zoho Corporation, India) &mdash; business email. <a href="https://www.zoho.com/privacy.html" target="_blank">Privacy Policy</a></li>
         </ul>
+        <p>External technical resources: the website loads fonts from Google Fonts and the EmailJS library from jsDelivr. The providers may receive technical request data (including IP address) when delivering these resources. Google Fonts: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">privacy information</a>; jsDelivr: <a href="https://www.jsdelivr.com/privacy-policy" target="_blank" rel="noopener noreferrer">privacy information</a>.</p>
         <h3>6. International Data Transfers</h3>
         <p>Where data is transferred outside the EEA, appropriate safeguards apply including Standard Contractual Clauses (SCCs) approved by the European Commission under Art. 46(2)(c) GDPR.</p>
         <h3>7. Data Retention</h3>
         <ul>
           <li>Contact form submissions: up to 24 months</li>
-          <li>Analytics data: 14 months (Google Analytics default)</li>
+          <li>Analytics data: 2 or 14 months for user-level and event-level data, depending on the GA4 property settings; aggregated reports are handled separately</li>
           <li>Security logs: up to 30 days</li>
           <li>Email correspondence: up to 5 years (Bulgarian commercial law)</li>
         </ul>
+        <h3>7a. Cookie and local storage details</h3>
+        <p>Analytics is disabled unless you choose to accept it. You may change or withdraw your consent at any time using Cookie Settings at the bottom of the website.</p>
+        <ul>
+          <li><strong>kaliora_consent_v2</strong> (Kaliora; local storage, not a cookie): stores your choice and its timestamp; the choice is valid for 180 days and is cleared on the next visit after expiry. Strictly necessary for remembering your preference.</li>
+          <li><strong>_ga</strong> (Google Analytics): first-party analytics cookie used to distinguish browsers/users; set only after consent. Google's standard lifetime is up to two years, subject to property settings and browser restrictions.</li>
+          <li><strong>_ga_668M14W4QG</strong> (Google Analytics): expected first-party session-state cookie for this site's GA4 property, only after consent; standard lifetime up to two years, subject to settings and browser restrictions.</li>
+        </ul>
+        <p>Google Analytics cookies are used for website statistics and collection stops when consent is withdrawn; the website attempts to delete its GA4 cookies. Aggregated reports and information already lawfully collected are not retroactively erased. Technical security cookies may also be used by the hosting/security provider where required.</p>
         <h3>8. Your Rights under GDPR</h3>
         <ul>
           <li><strong>Access (Art. 15):</strong> receive a copy of your data</li>
@@ -1896,7 +1986,7 @@ document.querySelectorAll('.tc-desc').forEach(p => {
     <div class="modal-lang modal-lang-bg">
       <p class="modal-tag">Правен документ</p>
       <h2 class="modal-title">Политика за поверителност</h2>
-      <p class="modal-date">Версия 1.0 &mdash; В сила от: Май 2025</p>
+      <p class="modal-date">Версия 1.1 &mdash; Актуализирана: 18 декември 2026 г.</p>
       <div class="modal-body">
         <h3>1. Идентификация и данни за контакт на администратора</h3>
         <p><strong>Дружество:</strong> КАЛИОРА МЕНИДЖМЪНТ &amp; КОНСУЛТИНГ ЕООД<br/>
@@ -1933,15 +2023,24 @@ document.querySelectorAll('.tc-desc').forEach(p => {
           <li><strong>Cloudflare</strong> (Cloudflare Inc., Сан Франциско, САЩ) &mdash; CDN и сигурност. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank">Политика за поверителност</a></li>
           <li><strong>Zoho Mail</strong> (Zoho Corporation, Индия) &mdash; корпоративна поща. <a href="https://www.zoho.com/privacy.html" target="_blank">Политика за поверителност</a></li>
         </ul>
+        <p>Външни технически ресурси: сайтът зарежда шрифтове от Google Fonts и библиотеката EmailJS от jsDelivr. При доставянето им доставчиците могат да получават технически данни от заявката, включително IP адрес. Google Fonts: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">информация за поверителност</a>; jsDelivr: <a href="https://www.jsdelivr.com/privacy-policy" target="_blank" rel="noopener noreferrer">информация за поверителност</a>.</p>
         <h3>6. Международни трансфери на данни</h3>
         <p>При трансфер на данни извън ЕИП се прилагат подходящи гаранции, включително Стандартни договорни клаузи (SCC), одобрени от Европейската комисия по чл. 46, ал. 2, б. &bdquo;в&ldquo; GDPR.</p>
         <h3>7. Срокове за съхранение</h3>
         <ul>
           <li>Контактни форми: до 24 месеца</li>
-          <li>Аналитични данни: 14 месеца (по подразбиране в Google Analytics)</li>
+          <li>Аналитични данни: 2 или 14 месеца за данни на ниво потребител и събитие според настройките на GA4; обобщените отчети се обработват отделно</li>
           <li>Логове за сигурност: до 30 дни</li>
           <li>Имейл кореспонденция: до 5 години (по Търговския закон на РБ)</li>
         </ul>
+        <h3>7а. Бисквитки и локално съхранение</h3>
+        <p>Аналитиката е изключена, освен ако не я приемете. Можете да промените или оттеглите съгласието си по всяко време от Настройки на бисквитките в долната част на сайта.</p>
+        <ul>
+          <li><strong>kaliora_consent_v2</strong> (Kaliora; localStorage, не е бисквитка): запаметява избора и момента на предоставянето му; изборът е валиден 180 дни и се изчиства при следващо посещение след изтичането на срока. Технически необходимо за запомняне на предпочитанието.</li>
+          <li><strong>_ga</strong> (Google Analytics): аналитична бисквитка на първа страна за разграничаване на браузъри/посетители; задава се само със съгласие. Стандартният срок на Google е до две години, в зависимост от настройките и ограниченията на браузъра.</li>
+          <li><strong>_ga_668M14W4QG</strong> (Google Analytics): очаквана бисквитка на първа страна за състоянието на сесията в GA4; само след съгласие. Стандартен срок до две години, в зависимост от настройките и ограниченията на браузъра.</li>
+        </ul>
+        <p>Бисквитките на Google Analytics се използват за статистика. При оттегляне на съгласието аналитичното събиране се прекратява и сайтът се опитва да премахне своите GA4 бисквитки. Обобщените отчети и законосъобразно обработените преди оттеглянето данни не се заличават автоматично. При необходимост доставчикът на хостинг и сигурност може да използва и технически бисквитки.</p>
         <h3>8. Вашите права по GDPR</h3>
         <ul>
           <li><strong>Достъп (чл. 15):</strong> да получите копие от данните си</li>
@@ -1969,8 +2068,8 @@ document.querySelectorAll('.tc-desc').forEach(p => {
   </div>
 </div>
 
-<!-- TERMS<!-- TERMS<!-- TERMS<!-- TERMS & CONDITIONS MODAL -->
-<div class="modal-overlay" id="modal-terms">
+<!-- TERMS & CONDITIONS MODAL -->
+<div class="modal-overlay" id="modal-terms" role="dialog" aria-modal="true">
   <div class="modal-box">
     <button class="modal-close" onclick="closeModal('terms')">&#x2715;</button>
 
@@ -2038,7 +2137,7 @@ document.querySelectorAll('.tc-desc').forEach(p => {
         <h3>11. Приложимо право и юрисдикция</h3>
         <p>Настоящите условия се уреждат от законодателството на Република България и приложимото право на ЕС. Споровете се отнасят до компетентния съд в гр. Пловдив, Република България.</p>
         <h3>12. Контакт</h3>
-        <p>КАЛИОРА МЕНИДЖМЪНТ &amp; КОНСУЛТИНГ ЕООД &mdash; гр. Пловдив, ул. Анри Барбюс 8 &mdash; ЕИК: 208759364<br/><a href="georgi@kalioraltd.com">georgi@kalioraltd.com</a></p>
+        <p>КАЛИОРА МЕНИДЖМЪНТ &amp; КОНСУЛТИНГ ЕООД &mdash; гр. Пловдив, ул. Анри Барбюс 8 &mdash; ЕИК: 208759364<br/><a href="mailto:georgi@kalioraltd.com">georgi@kalioraltd.com</a></p>
       </div>
     </div>
 
